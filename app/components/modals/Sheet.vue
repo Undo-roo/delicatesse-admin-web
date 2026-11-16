@@ -1,7 +1,7 @@
 <template>
     <Teleport to="body">
         <div v-show="open" class="fixed inset-0 z-50 bg-black/50" @click.self="close"></div>
-        <Transition :name="transitionName">
+        <Transition :name="transitionName" @after-enter="emit('opened')">
             <div v-show="open" :class="panelClass" role="dialog" aria-modal="true">
                 <div class="mb-2 flex shrink-0 items-center justify-between">
                     <p class="text-base font-bold text-black">{{ title }}</p>
@@ -27,7 +27,7 @@ const props = withDefaults(defineProps<Sheet>(), {
 });
 
 const open = defineModel<boolean>({ default: false });
-const emit = defineEmits<{ close: [] }>();
+const emit = defineEmits<{ close: []; opened: [] }>();
 
 function close() {
     open.value = false;

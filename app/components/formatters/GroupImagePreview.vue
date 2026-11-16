@@ -13,6 +13,8 @@
                 <img
                     :src="image"
                     :alt="`${name} — ${sequenceLabel(index)}`"
+                    loading="lazy"
+                    decoding="async"
                     class="h-full w-full object-cover"
                 />
             </div>

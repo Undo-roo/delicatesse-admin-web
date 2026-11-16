@@ -19,8 +19,22 @@
 		</template>
 	</presets-read-sidebar>
 
+	<!-- update mode -->
+	<products-form
+		v-if="isUpdating && product"
+		:product="product"
+		:open="isUpdating"
+		@saved="onSaved"
+		@cancel="isUpdating = false"
+	/>
+
+	<!-- loading -->
+	<div v-else-if="!ready || isFetching" class="w-full px-6 py-2">
+		<presets-read-skeleton :rows="4" :wide="2" image />
+	</div>
+
 	<!-- read mode -->
-	<div v-if="product && !isFetching && !isUpdating" class="w-full px-6 py-2">
+	<div v-else-if="product" class="w-full px-6 py-2">
 		<presets-read-card>
 			<presets-read-card-content 
 				class="col-span-6"
@@ -96,14 +110,9 @@
 		</presets-read-card>
 	</div>
 
-	<!-- update mode -->
-	<products-form
-		v-else-if="isUpdating && product"
-		:product="product"
-		:open="isUpdating"
-		@saved="onSaved"
-		@cancel="isUpdating = false"
-	/>
+	<div v-else>
+		No data found
+	</div>
 </template>
 
 <script lang="ts" setup>
@@ -111,8 +120,11 @@ import type { StatusPillVariant } from '~/types/formatters/statusPill';
 
 interface ProlductReadSheet {
 	id: string|number;
+	ready?: boolean;
 }
-const props = defineProps<ProlductReadSheet>();
+const props = withDefaults(defineProps<ProlductReadSheet>(), {
+	ready: true,
+});
 
 const emit = defineEmits<{ delete: [] }>();
 

@@ -27,8 +27,22 @@
 		</template>
 	</presets-read-sidebar>
 
+	<!-- update mode -->
+	<trucks-form
+		v-if="isUpdating && truck"
+		:truck="truck"
+		:open="isUpdating"
+		@saved="onSaved"
+		@cancel="isUpdating = false"
+	/>
+
+	<!-- loading -->
+	<div v-else-if="!ready || isFetching" class="w-full px-6 py-2">
+		<presets-read-skeleton :rows="4" />
+	</div>
+
 	<!-- read mode -->
-	<div v-if="truck && !isFetching && !isUpdating" class="w-full px-6 py-2">
+	<div v-else class="w-full px-6 py-2">
 		<presets-read-card>
 			<presets-read-card-content 
 				class="col-span-12"
@@ -61,15 +75,6 @@
 			/>
 		</presets-read-card>
 	</div>
-
-	<!-- update mode -->
-	<trucks-form
-		v-else-if="isUpdating && truck"
-		:truck="truck"
-		:open="isUpdating"
-		@saved="onSaved"
-		@cancel="isUpdating = false"
-	/>
 </template>
 
 <script lang="ts" setup>
@@ -77,8 +82,11 @@ import type { StatusPillVariant } from '~/types/formatters/statusPill';
 
 interface TruckReadSheet {
 	id: string|number;
+	ready?: boolean;
 }
-const props = defineProps<TruckReadSheet>();
+const props = withDefaults(defineProps<TruckReadSheet>(), {
+	ready: true,
+});
 
 const emit = defineEmits<{ delete: [] }>();
 

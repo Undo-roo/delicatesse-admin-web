@@ -1,8 +1,8 @@
 <template>
     <div class="inline-flex items-center gap-2 max-w-full">
         <div class="shrink-0 overflow-hidden rounded bg-lightGray" :style="{ width: `${size}px`, height: `${size}px` }">
-            <img v-if="src" :src="src" :alt="name" class="w-full h-full object-cover" />
-            <img v-else src="/images/default_image.png" :alt="name" class="w-full h-full object-cover" />
+            <img v-if="src" :src="src" :alt="name" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+            <img v-else src="/images/default_image.png" :alt="name" loading="lazy" decoding="async" class="w-full h-full object-cover" />
         </div>
 		<div class="min-w-0">
 			<span v-if="name" class="block truncate font-bold text-sm text-black">{{ name }}</span>

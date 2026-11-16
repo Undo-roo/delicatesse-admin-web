@@ -29,6 +29,7 @@
 			class="mt-4"
 			@read="row => {
 				activeTruck = row;
+				readSheetReady = false;
 				sheetOpen = true
 			}"
 			@delete="row => {
@@ -44,8 +45,8 @@
 			}"
 		/>
 		
-		<modals-sheet v-model="sheetOpen" side="bottom" title="TRUCK INFORMATION">
-			<trucks-read :id="activeTruck?.id" @delete="promptArchive" />
+		<modals-sheet v-model="sheetOpen" side="bottom" title="TRUCK INFORMATION" @opened="readSheetReady = true">
+			<trucks-read :id="activeTruck?.id" :ready="readSheetReady" @delete="promptArchive" />
 		</modals-sheet>
 
 		<modals-confirmation 
@@ -103,8 +104,13 @@ function onClear() {
 const activeTruck = ref();
 
 const sheetOpen = ref(false);
+const readSheetReady = ref(false);
 const actionDialogOpen = ref(false);
 const createSheetOpen = ref(false);
+
+watch(sheetOpen, (isOpen) => {
+	if (!isOpen) readSheetReady.value = false;
+});
 
 function openCreate() {
 	createSheetOpen.value = true;

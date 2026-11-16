@@ -12,7 +12,7 @@
 				/>
 			</div>
 			<div class="col-span-12 sm:col-span-6">
-				<forms-text-input
+				<forms-number-input
 					v-model="form.price"
 					label="Base Price"
 					pre-label="₱"

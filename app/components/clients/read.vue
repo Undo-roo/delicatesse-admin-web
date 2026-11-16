@@ -27,8 +27,22 @@
 		</template>
 	</presets-read-sidebar>
 
+	<!-- update mode -->
+	<clients-form
+		v-if="isUpdating && client"
+		:client="client"
+		:open="isUpdating"
+		@saved="onSaved"
+		@cancel="isUpdating = false"
+	/>
+
+	<!-- loading -->
+	<div v-else-if="!ready || isFetching" class="w-full px-6 py-2">
+		<presets-read-skeleton :rows="4" :wide="2" />
+	</div>
+
 	<!-- read mode -->
-	<div v-if="client && !isFetching && !isUpdating" class="w-full px-6 py-2">
+	<div v-else class="w-full px-6 py-2">
 		<presets-read-card>
 			<presets-read-card-content 
 				class="col-span-12"
@@ -62,22 +76,16 @@
 			/>
 		</presets-read-card>
 	</div>
-
-	<!-- update mode -->
-	<clients-form
-		v-else-if="isUpdating && client"
-		:client="client"
-		:open="isUpdating"
-		@saved="onSaved"
-		@cancel="isUpdating = false"
-	/>
 </template>
 
 <script lang="ts" setup>
 interface ClientReadSheet {
 	id: string|number;
+	ready?: boolean;
 }
-const props = defineProps<ClientReadSheet>();
+const props = withDefaults(defineProps<ClientReadSheet>(), {
+	ready: true,
+});
 
 const emit = defineEmits<{ delete: [] }>();
 

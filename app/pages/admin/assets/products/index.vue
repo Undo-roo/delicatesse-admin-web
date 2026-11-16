@@ -29,6 +29,7 @@
 			class="mt-4"
 			@read="row => {
 				activeProduct = row;
+				readSheetReady = false;
 				sheetOpen = true
 			}"
 			@delete="row => {
@@ -44,8 +45,8 @@
 			}"
 		/>
 		
-		<modals-sheet v-model="sheetOpen" side="bottom" title="PRODUCT INFORMATION">
-			<products-read :id="activeProduct?.id" @delete="promptArchive" />
+		<modals-sheet v-model="sheetOpen" side="bottom" title="PRODUCT INFORMATION" @opened="readSheetReady = true">
+			<products-read :id="activeProduct?.id" :ready="readSheetReady" @delete="promptArchive" />
 		</modals-sheet>
 
 		<modals-confirmation 
@@ -98,8 +99,13 @@ function onClear() {
 const activeProduct = ref<Product>();
 
 const sheetOpen = ref(false);
+const readSheetReady = ref(false);
 const actionDialogOpen = ref(false);
 const createSheetOpen = ref(false);
+
+watch(sheetOpen, (isOpen) => {
+	if (!isOpen) readSheetReady.value = false;
+});
 
 function openCreate() {
 	createSheetOpen.value = true;
