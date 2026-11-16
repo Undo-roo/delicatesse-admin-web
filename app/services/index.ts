@@ -7,6 +7,7 @@ import { CategoryService } from './endpoints/assets/category.service'
 import { EmployeeService } from './endpoints/manpower/employee.service'
 import { RoleService } from './endpoints/manpower/role.service'
 import { ClientService } from './endpoints/external/client.service'
+import { OrderService } from './endpoints/transaction/order.service'
 
 /** Every endpoint service instance, all built around a single ApiClient. */
 export interface Services {
@@ -18,6 +19,7 @@ export interface Services {
     employees: EmployeeService
     roles: RoleService
     clients: ClientService
+    orders: OrderService
 }
 
 /**
@@ -42,6 +44,9 @@ export function createServices(options: ApiClientOptions = {}): Services {
 
         // external
         clients: new ClientService(api),
+
+        // transaction
+        orders: new OrderService(api),
     }
 }
 
