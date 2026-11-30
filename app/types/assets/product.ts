@@ -1,3 +1,5 @@
+import type { EnumValue } from '~/types/formatters/enum';
+
 export enum ProductStatus {
     DRAFT = "draft",
     PUBLISHED = "published",
@@ -23,7 +25,7 @@ export interface ProductNutritionalFacts {
 export interface Product {
     id: string;
     name: string;
-    status: ProductStatus;
+    status: EnumValue;
     price: number;
     sku: string;
     vat_included: boolean;

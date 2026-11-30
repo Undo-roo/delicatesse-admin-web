@@ -162,7 +162,7 @@ const tableColumns = [
         key: 'status',
         label: 'Status',
         cell: ({ row }: any) => {
-            const s = statusMeta[row.original.status] ?? { label: row.original.status, variant: 'default' as StatusPillVariant };
+            const s = statusMeta[row.original.status.value] ?? { label: row.original.status.name, variant: 'default' as StatusPillVariant };
             return h(StatusPill, { text: s.label, variant: s.variant });
         },
     },

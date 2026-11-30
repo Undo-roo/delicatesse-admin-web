@@ -1,6 +1,7 @@
 export interface DropdownItem {
     label: string;
     to?: string;
+    action?: () => void
 }
 
 export interface Dropdown {

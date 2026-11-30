@@ -4,10 +4,12 @@ import type { ApiClient } from '../api'
 /** The authenticated employee, as returned by `GET /auth/me`. */
 export interface AuthUser {
     id: number
-    first_name: string
-    last_name: string
+    name: string
+    firstName: string
+    lastName: string
     email: string
     status: string
+    avatar?: string
 }
 
 export interface LoginPayload {

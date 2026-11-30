@@ -26,7 +26,7 @@
             No orders found.
         </div>
 
-        <div v-else class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div v-else class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             <orders-order-card
                 v-for="order in rows"
                 :key="order.id"

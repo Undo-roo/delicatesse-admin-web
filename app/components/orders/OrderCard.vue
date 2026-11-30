@@ -1,42 +1,41 @@
 <template>
-    <div class="flex flex-col overflow-hidden rounded-lg bg-white shadow-sm">
+    <div class="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm relative h-[410px]">
         <!-- Status pill -->
-        <div class="p-2">
+        <div class="absolute top-0 right-0">
             <formatters-status-pill :text="statusLabel" :variant="statusVariant" show-icon />
         </div>
 
         <!-- Header: invoice number + date + dot -->
-        <div class="flex items-start justify-between gap-4 px-2 py-1">
+        <div class="flex items-center gap-4 py-4 px-6">
+			<formatters-base-avatar :size="50" hide-name :name="order.client.name" :src="order.client.avatar" />
+
             <div class="flex flex-col gap-1">
-                <span class="text-sm font-bold text-black">{{ order.invoice_number }}</span>
-                <span class="text-xs text-gray">{{ order.created_at }}</span>
+                <span class=" font-bold text-black">{{ order.invoice_number }}</span>
+                <span class="text-sm text-gray">{{ order.created_at }}</span>
             </div>
-            <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-darkGray"></span>
         </div>
 
         <!-- Body: cart items -->
-        <div class="flex flex-col gap-2 px-6 py-2">
+        <div class="flex flex-col gap-4 px-6 py-2 flex-1">
             <div v-for="(item, i) in order.items" :key="i" class="flex items-center gap-3">
-                <div class="h-8 w-8 shrink-0 rounded bg-lightGray"></div>
-                <span class="min-w-0 flex-1 truncate text-xs text-black">{{ item.name }}</span>
-                <span class="shrink-0 text-xs text-gray">x{{ item.quantity }}</span>
-                <span class="shrink-0 text-xs text-black">₱ {{ formatPrice(item.price) }}</span>
+                <div class="size-15 shrink-0 rounded bg-lightGray"></div>
+				<div>
+					<span class="min-w-0 flex-1 truncate text-sm">{{ item.name }}</span>
+					<div>
+						<span class="shrink-0 mr-2">x{{ item.quantity }}</span>
+						<formatters-price :value="item.price" />
+					</div>
+				</div>
             </div>
         </div>
 
         <!-- Footer: total + item count + actions -->
-        <div class="flex items-center justify-between gap-4 px-6 py-1 pb-3">
-            <div class="flex flex-col gap-1">
-                <span class="text-sm font-bold text-black">₱ {{ formatPrice(order.total) }}</span>
-                <span class="text-xs text-black">Items: {{ order.items_count }}</span>
+        <div class="flex items-center justify-between gap-2 py-4 px-6">
+            <div class="flex flex-col">
+				<formatters-price class="!p-0" :value="order.total" />
+                <span class="text-black mt-1">All items: {{ order.items_count }}</span>
             </div>
-            <button
-                type="button"
-                class="cursor-pointer rounded bg-primary px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-primary-700"
-                @click="emit('actions', order)"
-            >
-                ACTIONS
-            </button>
+			<forms-button text="Actions" post-icon="boxicons:caret-down" />
         </div>
     </div>
 </template>
@@ -62,12 +61,8 @@ const STATUS_META: Record<string, { variant: StatusPillVariant; label: string }>
 };
 
 const statusMeta = computed(() =>
-    STATUS_META[props.order.status] ?? { variant: 'default', label: props.order.status },
+    STATUS_META[props.order.status.value] ?? { variant: 'default', label: props.order.status.name },
 );
 const statusLabel = computed(() => statusMeta.value.label);
 const statusVariant = computed(() => statusMeta.value.variant);
-
-function formatPrice(value: number): string {
-    return value.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
 </script>

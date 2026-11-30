@@ -42,7 +42,7 @@
 	</div>
 
 	<!-- read mode -->
-	<div v-else class="w-full px-6 py-2">
+	<div v-else-if="employee" class="w-full px-6 py-2">
 		<presets-read-card>
 			<presets-read-card-content 
 				class="col-span-6"

@@ -86,7 +86,7 @@ function hydrate() {
     if (t) {
         form.plate_number = t.plate_number;
         form.owned_at = toISODate(t.owned_at);
-        status.value = statusOptions.find((o) => o.value === t.status) ?? undefined;
+        status.value = statusOptions.find((o) => o.value === t.status.value) ?? undefined;
     }
 }
 
@@ -141,7 +141,17 @@ function matchField(detail: string): string | null {
 function applyErrors(err: any) {
     clearErrors();
 
-    const detail = err?.data?.detail;
+    const data = err?.data;
+
+    // rules/ ValidationFailedError shape: { message, errors: { field: [msgs] } }
+    if (data?.errors && typeof data.errors === 'object') {
+        for (const [field, msgs] of Object.entries(data.errors)) {
+            if (Array.isArray(msgs) && msgs.length) errors[field] = cleanMessage(msgs[0]);
+        }
+        return;
+    }
+
+    const detail = data?.detail;
 
     if (Array.isArray(detail)) {
         for (const item of detail) {

@@ -47,8 +47,8 @@
 			>
 				<div>
 					<formatters-status-pill
-						:text="statusMeta[product.status]?.label ?? product.status"
-						:variant="statusMeta[product.status]?.variant ?? 'default'"
+						:text="statusMeta[product.status.value]?.label ?? product.status.name"
+						:variant="statusMeta[product.status.value]?.variant ?? 'default'"
 					/>
 				</div>
 			</presets-read-card-content>

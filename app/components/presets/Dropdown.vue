@@ -12,8 +12,8 @@
 
         <!-- Menu -->
         <Transition name="dropdown">
-            <div v-show="open" :class="[menuClass, alignClass]">
-                <div :class="panelClass">
+            <div v-show="open" :class="['absolute top-full z-30 pt-2', menuClass, alignClass]">
+                <div :class="['flex min-w-[180px] flex-col gap-3 rounded bg-primary-700 px-3 py-4', panelClass]">
                     <template v-for="(item, i) in items" :key="i">
                         <NuxtLink
                             v-if="item.to"
@@ -47,8 +47,8 @@ const props = withDefaults(defineProps<Dropdown>(), {
     trigger: 'click',
     align: 'left',
     triggerClass: 'cursor-pointer',
-    menuClass: 'absolute top-full z-30 pt-2',
-    panelClass: 'flex min-w-[180px] flex-col gap-3 rounded bg-primary-700 px-3 py-4',
+    menuClass: '',
+    panelClass: '',
     itemClass: 'whitespace-nowrap text-[26px] font-medium text-white no-underline hover:opacity-80',
 });
 

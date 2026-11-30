@@ -55,6 +55,25 @@
                     </span>
                 </template>
             </nav>
+
+			<div>
+				<presets-dropdown
+					v-if="user"
+					:items="profileOptions"
+					align="right"
+					item-class="bg-white whitespace-nowrap font-medium text-primary cursor-pointer text-right hover:opacity-80"
+					menu-class="bg-white shadow rounded mt-2"
+					panel-class="bg-white !min-w-auto"
+					@select="(item) => item.action?.()"
+				>
+					<template #trigger>
+						<div class="flex gap-x-2 items-center">
+							<formatters-base-avatar shape="circle" variant="secondary" :src="user.avatar ?? '/images/default_avatar.png'" hide-name :size="50" />
+							<Icon name="boxicons:arrow-down-stroke-circle-filled" class="size-6 text-white" />
+						</div>
+					</template>
+				</presets-dropdown>
+			</div>
         </div>
 
         <!-- Mobile collapsible sidebar (below lg) -->
@@ -94,6 +113,8 @@
 import type { Header, HeaderNavItem } from '~/types/layout/header';
 import type { DropdownItem } from '~/types/presets/dropdown';
 
+const { user, fetchUser, logout } = useAuth();
+
 withDefaults(defineProps<Header>(), {
     logo: '/logo.png',
     brand: 'Delicatesse',
@@ -103,7 +124,7 @@ withDefaults(defineProps<Header>(), {
         {
             label: 'Manpower',
             children: [
-                { label: 'Employee', to: '/admin/manpower/employees' },
+                { label: 'Login', to: '/admin/manpower/employees' },
                 { label: 'Roles & Permissions', to: '/admin/manpower/roles' },
             ],
         },
@@ -143,8 +164,6 @@ watch(() => route.path, () => {
     open.value = false;
 });
 
-const profilePanelClass = 'min-w-40 flex flex-col rounded bg-primary-700 p-4';
-const profileItemClass = 'block w-full cursor-pointer py-1 text-left text-base font-medium uppercase text-white hover:opacity-80';
 
 // An item is highlighted when the current route matches its own `to`
 // (leaf links like Home) or any child's `to` (dropdown parents).
@@ -158,8 +177,10 @@ function isActive(item: HeaderNavItem): boolean {
     return !!item.to && route.path === item.to;
 }
 
-function onProfileSelect(item: DropdownItem) {
-    // TODO: wire profile actions (logout, settings navigation…)
-    console.log('profile action', item.label);
-}
+const profileOptions = [
+	{ label: 'Edit Profile', action: () => {}},
+	{ label: 'Logout', action: logout },
+]
+
+onMounted(fetchUser);
 </script>

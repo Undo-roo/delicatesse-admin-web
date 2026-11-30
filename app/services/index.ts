@@ -1,6 +1,8 @@
 import { ApiClient } from './api'
 import type { ApiClientOptions } from './api'
 import { AuthService } from './endpoints/auth.service'
+import { ProfileService } from './endpoints/profile.service'
+import { DashboardService } from './endpoints/dashboard.service'
 import { ProductService } from './endpoints/assets/product.service'
 import { TruckService } from './endpoints/assets/truck.service'
 import { CategoryService } from './endpoints/assets/category.service'
@@ -13,6 +15,8 @@ import { OrderService } from './endpoints/transaction/order.service'
 export interface Services {
     api: ApiClient
     auth: AuthService
+    profile: ProfileService
+    dashboard: DashboardService
     products: ProductService
     trucks: TruckService
     categories: CategoryService
@@ -32,6 +36,10 @@ export function createServices(options: ApiClientOptions = {}): Services {
     return {
         api,
         auth: new AuthService(api),
+        profile: new ProfileService(api),
+
+        // dashboard
+        dashboard: new DashboardService(api),
 
         // assets
         products: new ProductService(api),

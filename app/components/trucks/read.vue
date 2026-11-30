@@ -42,7 +42,7 @@
 	</div>
 
 	<!-- read mode -->
-	<div v-else class="w-full px-6 py-2">
+	<div v-else-if="truck" class="w-full px-6 py-2">
 		<presets-read-card>
 			<presets-read-card-content 
 				class="col-span-12"
@@ -54,8 +54,8 @@
 				label="Status" 
 			>
 				<formatters-status-pill
-					:text="statusMeta[truck.status]?.label ?? truck.status"
-					:variant="statusMeta[truck.status]?.variant ?? 'default'"
+					:text="statusMeta[truck.status.value]?.label ?? truck.status.name"
+					:variant="statusMeta[truck.status.value]?.variant ?? 'default'"
 				/>
 			</presets-read-card-content>
 			<presets-read-card-content 

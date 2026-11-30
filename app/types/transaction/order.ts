@@ -1,3 +1,5 @@
+import type { EnumValue } from '~/types/formatters/enum';
+
 export enum OrderStatus {
     DRAFT = 'draft',
     TO_PAY = 'to_pay',
@@ -16,11 +18,17 @@ export interface OrderItem {
     price: number;
 }
 
+export interface OrderClient {
+    id: number,
+    name: string,
+    avatar: string,
+}
+
 export interface OrderList {
     id: number;
     invoice_number: string;
-    status: string;
-    client?: string;
+    status: EnumValue;
+    client: OrderClient;
     date_issued: string;
     pick_up_date?: string;
     subtotal: number;
@@ -33,7 +41,7 @@ export interface OrderList {
 export interface Order {
     id: number;
     invoice_number: string;
-    status: string;
+    status: EnumValue;
     tin_number: string;
     date_issued: string;
     pick_up_date?: string;

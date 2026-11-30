@@ -152,12 +152,12 @@ const tableColumns = [
     },
     { key: 'email', label: 'Email' },
     {
-        key: 'mobileNumber',
+        key: 'mobile_number',
         label: 'Mobile Number',
-        cell: ({ row }: any) => h(MobileNumber, { number: row.original.mobileNumber }),
+        cell: ({ row }: any) => h(MobileNumber, { number: row.original.mobile_number }),
     },
     { key: 'role', label: 'Role' },
-    { key: 'dateCreated', label: 'Date Created' },
+    { key: 'date_created', label: 'Date Created' },
 ];
 
 onMounted(refresh);

@@ -15,4 +15,8 @@ withDefaults(defineProps<Price>(), {
     currency: '₱',
     variant: 'default',
 });
+
+function formatPrice(value: number): string {
+    return value.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 </script>

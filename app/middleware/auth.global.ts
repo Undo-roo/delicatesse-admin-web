@@ -10,7 +10,12 @@ export default defineNuxtRouteMiddleware((to) => {
 
     const token = useCookie<string | null>('token')
 
-    // `/` is the login page — let it through.
+    // Authenticated users shouldn't linger on the login page — send them to the dashboard.
+    if (to.path === '/' && token.value) {
+        return navigateTo('/admin')
+    }
+
+    // `/` is the login page — let unauthenticated users through.
     if (to.path !== '/' && !token.value) {
         return navigateTo('/')
     }
