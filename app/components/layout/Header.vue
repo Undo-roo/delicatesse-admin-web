@@ -107,11 +107,16 @@
             </template>
         </nav>
     </header>
+
+    <modals-sheet v-model="profileSheetOpen" side="bottom" title="Edit Profile">
+        <ProfileEditSheet v-if="profileSheetOpen" @close="profileSheetOpen = false" />
+    </modals-sheet>
 </template>
 
 <script lang="ts" setup>
 import type { Header, HeaderNavItem } from '~/types/layout/header';
 import type { DropdownItem } from '~/types/presets/dropdown';
+import ProfileEditSheet from '~/components/profile/EditSheet.vue';
 
 const { user, fetchUser, logout } = useAuth();
 
@@ -124,7 +129,7 @@ withDefaults(defineProps<Header>(), {
         {
             label: 'Manpower',
             children: [
-                { label: 'Login', to: '/admin/manpower/employees' },
+                { label: 'Employees', to: '/admin/manpower/employees' },
                 { label: 'Roles & Permissions', to: '/admin/manpower/roles' },
             ],
         },
@@ -177,8 +182,14 @@ function isActive(item: HeaderNavItem): boolean {
     return !!item.to && route.path === item.to;
 }
 
+const profileSheetOpen = ref(false);
+
+function openProfileSheet() {
+    profileSheetOpen.value = true;
+}
+
 const profileOptions = [
-	{ label: 'Edit Profile', action: () => {}},
+	{ label: 'Edit Profile', action: openProfileSheet },
 	{ label: 'Logout', action: logout },
 ]
 
